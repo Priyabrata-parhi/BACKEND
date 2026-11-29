@@ -31,6 +31,11 @@ const App = () => {
 
   // },[])
 
+  //  axios.get("http://localhost:3000/api/notes")
+  //   .then((res) => {
+  //     // console.log(res.data)
+  //   })
+
   function fetchNotes() {
     axios.get("http://localhost:3000/api/notes")
       .then((res) => {
@@ -44,32 +49,32 @@ const App = () => {
   }, [])
 
 
-  function submitHandler(e){
+  function submitHandler(e) {
     e.preventDefault()
 
-    const {title , description} = e.target.elements
+    const { title, description } = e.target.elements
 
-    console.log(title.value,description.value)
+    // console.log(title.value, description.value)
 
-    axios.post("http://localhost:3000/api/notes",{
+    axios.post("http://localhost:3000/api/notes", {
       title: title.value,
       description: description.value
     })
-    .then(res => {
-      console.log(res.data)
+      .then(res => {
+        console.log(res.data)
 
-      fetchNotes()
-    })
+        fetchNotes()
+      })
 
   }
 
-  function handleDeleteNote(noteId){
+  function handleDeleteNote(noteId) {
     // console.log(noteId)
-    axios.delete("http://localhost:3000/api/notes/"+noteId)
-    .then((res) => {
-      console.log(res.data)
-      fetchNotes()
-    })
+    axios.delete("http://localhost:3000/api/notes/" + noteId)
+      .then((res) => {
+        console.log(res.data)
+        fetchNotes()
+      })
   }
 
 
@@ -77,7 +82,7 @@ const App = () => {
   return (
     <>
 
-      <form className='note-create-form'  onSubmit={submitHandler}>
+      <form className='note-create-form' onSubmit={submitHandler}>
         <input name='title' type="text" placeholder='Enter title' />
         <input name='description' type="text" placeholder='Enter description' />
         <button>Create Note</button>

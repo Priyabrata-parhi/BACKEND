@@ -6,7 +6,7 @@
 const express = require('express')
 const noteModel = require('./models/notes.model')
 const cors = require('cors')  // itna karna sai apaka jo server hai cross origin bala req ko allow kar daita hai browser pai aur problem nahi kare ga
-const path = require("path")
+const path = require('path')
 
 const app = express()
 
@@ -90,10 +90,20 @@ app.patch('/api/notes/:idx', async (req,res) => {
 // hum app.js file ka under use kya hai app.js file kish folder ka under hai ush folder tak path mil jayega
 
 // wild card api create kiya
-app.use('*name',(req,res)=>{
-    // res.send("this is wild card")
-    res.sendFile(path.join(__dirname,"..", "/public/index.html"))
-})
+// app.use('*name',(req,res)=>{
+//     res.send("this is wild card")
+//     // res.sendFile("D:\Sheryans- 2.0\back\Day9\Backend\public")
+//     res.sendFile(path.join(__dirname,"..", "/public/index.html"))
+// })
+
+
+// wild card api create kiya mein nae
+// app.use('*name', (req,res) => {
+//     // res.send("This is wild card")
+//     res.sendFile(path.join(__dirname, "..", "/public/index.html"))
+// })
+
+
 // iska under ham astrient(*) pass kr diya hai usko bolta hai wild card
 
 module.exports = app
