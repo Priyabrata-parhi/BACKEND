@@ -3,6 +3,8 @@ npm i dotenv
 npm i jsonwebtoken
 npm i cookie-parser
 npm i bcryptjs
+npm i multer
+npm install @imagekit/nodejs
 
 
 * jab aap application create kroga 1st kam hai feautre deside krna
@@ -53,6 +55,10 @@ server hain mongodb Database mein query krega on the basis of email ish query ka
 // on the scale of 1 to 10 how strongly you recommend me to not send password in any form in the response
 
 * kabhi bhi user ka password responce mein nahi bhejta hain
+
+s3 imagekit cloudinary 3 cloud stroge provider hai 3no ka pass power hai hamra koi si bhi fle ko apna pass rakhenaga koi bhi user un file ko manngaiga unhi file ko ye serve kr denga
+
+ye jo hamra user hai ye jo file upload krega server pai ish file ko kaise send karenaga imagekit taak jo imagekit hota hai server sai file manngataa hai ush file ka return mein url dedata hai ush url ka use karta hua hamara file ko access kr paata hain ushi ka liye multer ka use krta hain
 
 jo hamara file handling hona bala hai multer ka use karenaga aur express kiyuu file ko handle nahi kar paata dekhenga
 
